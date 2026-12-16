@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: medisphere-db
+    environment:
+      POSTGRES_USER: medisphere
+      POSTGRES_PASSWORD: medisphere_dev_password
+      POSTGRES_DB: medisphere
+    ports:
+      - "5432:5432"
+    volumes:
+      - medisphere_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U medisphere -d medisphere"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  medisphere_pgdata:

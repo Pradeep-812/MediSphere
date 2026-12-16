@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+medisphere/backend/storage/uploads/*
+!medisphere/backend/storage/uploads/.gitkeep
+.DS_Store
+Thumbs.db
